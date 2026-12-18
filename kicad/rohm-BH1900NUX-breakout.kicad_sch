@@ -33,7 +33,7 @@
 					)
 				)
 			)
-			(property "Footprint" "VSON008X2030_ROM"
+			(property "Footprint" "Rohm:VSON008X2030_ROM"
 				(at 21.336 -16.764 0)
 				(effects
 					(font
@@ -1255,11 +1255,9 @@
 		(color 0 0 0 0)
 		(uuid "673ad2f3-9c5d-493d-9910-7448fa649acf")
 	)
-	(junction
-		(at 132.08 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bf6b25f2-0a49-4315-81df-5631dd90e061")
+	(no_connect
+		(at 132.08 87.63)
+		(uuid "9f3c52d1-62f4-4f43-9f57-2f0f57ee60b3")
 	)
 	(no_connect
 		(at 172.72 82.55)
@@ -1364,16 +1362,6 @@
 			(type default)
 		)
 		(uuid "6b5949dc-1f4a-4e29-b2c7-3753905c7c3e")
-	)
-	(wire
-		(pts
-			(xy 132.08 87.63) (xy 132.08 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e181cb6-d312-4d63-aeeb-db10c7b53b0c")
 	)
 	(wire
 		(pts
@@ -1972,7 +1960,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 178.7652 83.82 0)
 			(effects
 				(font
@@ -2106,7 +2094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 122.428 55.88 90)
 			(effects
 				(font
@@ -2309,7 +2297,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 179.578 97.79 90)
 			(effects
 				(font
@@ -2574,7 +2562,7 @@
 				)
 			)
 		)
-		(property "Footprint" "VSON008X2030_ROM"
+		(property "Footprint" "Rohm:VSON008X2030_ROM"
 			(at 153.416 99.314 0)
 			(effects
 				(font
@@ -2669,7 +2657,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 211.582 97.79 90)
 			(effects
 				(font
@@ -3009,7 +2997,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 192.532 97.79 90)
 			(effects
 				(font
@@ -3214,7 +3202,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 127.508 55.88 90)
 			(effects
 				(font

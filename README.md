@@ -8,15 +8,16 @@
 
 ## Overview
 The breakout board simplifies the integration of the **BH1900NUX temperature sensor** into your projects.  
-The main goal of this PCB is to have a very compact design that ultimately fits into a stainless steel sleeve with a diameter of around 5mm.
+The main goal of this PCB is a compact T-shaped design whose sensor stem is dimensioned for a stainless steel sleeve with a 5 mm inner diameter. The connector head remains outside the sleeve.
 
 ### Features
-- **Compact design** of less than 18mm² (0,028 square inch). 
+- **T-shaped outline:** 7.808 × 22.179 mm, approximately 111.65 mm²
+- **Sensor stem:** 3.87 mm wide with 0.3 mm tip chamfers
 - Connector compatible with many I²C ecosystems
--  **A1 pin** Supported (solder jumper on the back)
-- **A2 pin** Supported (solder jumper on the back)
-- **A3 pin** Supported (solder jumper on the back)
-- **ALERT pin** NOT supported (Pin is not exposed on the PCB)
+- **A0 pin** supported (JP1 solder jumper on the back)
+- **A1 pin** supported (JP2 solder jumper on the back)
+- **A2 pin** supported (JP3 solder jumper on the back)
+- **ALERT pin** not exposed and explicitly marked as no-connect; it is not tied to GND
 
 ### JST SH connector pinout
 
@@ -33,20 +34,35 @@ The pinout layout is widely used across different vendors of breakout boards wit
 > The design is not 5V compliant and 5V will destroy the sensor.  
 > **Use 3.3V only.** 
 
+### 5 mm sleeve fit and insulation
+
+The stem is nominally 3.87 mm wide and the bare PCB is 1.6 mm thick. For a centered rectangular cross-section, the geometric fit is:
+
+| Assumed total populated height | Cross-section diagonal | Nominal diametral reserve in a 5 mm sleeve |
+|-------------------------------|------------------------|---------------------------------------------|
+| 1.6 mm (bare PCB)             | 4.19 mm                | 0.81 mm                                     |
+| 2.2 mm                        | 4.45 mm                | 0.55 mm                                     |
+| 2.5 mm                        | 4.61 mm                | 0.39 mm                                     |
+
+These are nominal geometric calculations, not a guaranteed fit. PCB and sleeve tolerances, solder fillets, actual component height, warpage, and the insulation all reduce the available clearance. Verify the fit with the actual sleeve and a fully assembled board before production.
+
+> [!CAUTION]
+> **Stainless steel is electrically conductive.** Use a verified electrically insulating inner liner, coating, or potting with suitable thickness and temperature rating; do not rely on solder mask alone. Provide strain relief at the connector head/transition so cable and insertion loads are not transferred to the sensor stem.
+
 ---
 # 3D Render images
 
-![BH1900NUX Breakout Board Front](assets/BH1900NUX-pcb-01-top.png)
-*Figure: BH1900NUX sensor breakout board top view (Rohm Semiconductor)*
+![BH1900NUX Breakout Board top](assets/BH1900NUX-pcb-01-top.png)
+*Figure: Revised T-shaped board, component side*
 
-![BH1900NUX Breakout Board Front](assets/BH1900NUX-pcb-02-top.png)
-*Figure: BH1900NUX sensor breakout board top view (Rohm Semiconductor)*
+![BH1900NUX Breakout Board angled top](assets/BH1900NUX-pcb-02-top.png)
+*Figure: Revised component placement and routing, angled top view*
 
-![BH1900NUX Breakout Board Front](assets/BH1900NUX-pcb-01-back.png)
-*Figure: BH1900NUX sensor breakout board back view (Rohm Semiconductor)*
+![BH1900NUX Breakout Board angled bottom](assets/BH1900NUX-pcb-01-back.png)
+*Figure: Revised board, angled solder side*
 
-![BH1900NUX Breakout Board Front](assets/BH1900NUX-pcb-01-bottom.png)
-*Figure: BH1900NUX sensor breakout board bottom view (Rohm Semiconductor)*
+![BH1900NUX Breakout Board bottom](assets/BH1900NUX-pcb-01-bottom.png)
+*Figure: Revised board, solder side with address jumpers JP1–JP3*
 
 # Manufacturing
 ## BOM
@@ -54,9 +70,9 @@ The pinout layout is widely used across different vendors of breakout boards wit
 |----------|--------------------------------|--------------|---------------------------------|---------------------------------|
 | R1,R4,R5 | R_0201_0603Metric              | 3            | Resistor, 10k Ohm, SMD          | ERJ-1GNF1002C                   |
 | R3,R2    | R_0201_0603Metric              | 2            | Resistor, 3.3k Ohm, SMD         | ERJ-1GNF3301C                   |
-| J1       | JST_SH_SM04B-SRSS-TB_1x04      | 1            | 01x04 JS SH 1.0mm Horizontal    | SM04B-SRSS-TB                   |
+| J1       | JST_SH_SM04B-SRSS-TB_1x04      | 1            | 1x04 JST SH 1.0 mm horizontal   | SM04B-SRSS-TB                   |
 | U1       | VSON008X2030_ROM               | 1            | Rohm BH1900NUX-TR IC            | BH1900NUX-TR                    |
-| C1       | C_0201_0603Metric              | 1            | Capacistor, Ceramic 100nF       | GRT033C81E104KE01D              |
+| C1       | C_0201_0603Metric              | 1            | Capacitor, ceramic 100 nF       | GRT033C81E104KE01D              |
 
 # Project Supporter
 ![BH1900NUX Breakout Board Front](assets/pcbway-logo.png)
